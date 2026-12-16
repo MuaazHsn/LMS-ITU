@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU LMS Portal | CS150 Lab 14</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header id="navbar" class="hidden">
+    <div class="nav-brand">
+      <span class="badge">ITU</span>
+      <h1>Learning Management System</h1>
+    </div>
+    <nav class="nav-links">
+      <button id="nav-dashboard" class="nav-btn active">Dashboard</button>
+      <button id="nav-courses" class="nav-btn">Courses</button>
+      <span id="user-display" class="user-email"></span>
+      <button id="logout-btn" class="btn-danger">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. LOGIN & REGISTRATION -->
+    <section id="auth-section" class="card auth-card">
+      <h2>ITU Student LMS Portal</h2>
+      <p class="subtitle">Register or log in to manage ITU courses and assignments.</p>
+
+      <div class="tabs">
+        <button id="tab-login" class="tab active">Login</button>
+        <button id="tab-register" class="tab">Register</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="name-group" class="form-group hidden">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" placeholder="e.g., Muaaz Hassan" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="student@itu.edu.pk" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password (min 6 characters)</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Login</button>
+      </form>
+      <p id="auth-error" class="error-text"></p>
+    </section>
+
+    <!-- 2. DASHBOARD -->
+    <section id="dashboard-section" class="hidden">
+      <h2>Academic Dashboard</h2>
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <h3>Available Courses</h3>
+          <p id="stat-courses" class="stat-number">0</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Total Assignments</h3>
+          <p id="stat-assignments" class="stat-number">0</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Completed by You</h3>
+          <p id="stat-completed" class="stat-number">0</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3>Available ITU Courses</h3>
+          <div id="dashboard-courses-list" class="list-stack"></div>
+        </div>
+        <div class="card">
+          <h3>Upcoming Assignments</h3>
+          <div id="dashboard-assignments-list" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COURSE MANAGEMENT -->
+    <section id="courses-section" class="hidden">
+      <div class="section-header">
+        <h2>ITU Courses</h2>
+        <button id="toggle-add-course-btn" class="btn-primary">+ Add New Course</button>
+      </div>
+
+      <div id="add-course-card" class="card hidden">
+        <h3>Add a New ITU Course</h3>
+        <form id="add-course-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="course-code">Course Code</label>
+              <input type="text" id="course-code" placeholder="e.g., CS150" required />
+            </div>
+            <div class="form-group">
+              <label for="course-name">Course Name</label>
+              <input type="text" id="course-name" placeholder="e.g., Applications of ICT & AI" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="instructor-name">Instructor Name</label>
+            <input type="text" id="instructor-name" placeholder="e.g., Sarfraz Raza" required />
+          </div>
+          <div class="form-group">
+            <label for="course-desc">Course Description</label>
+            <textarea id="course-desc" rows="3" placeholder="Enter course description..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Save Course</button>
+        </form>
+      </div>
+
+      <div id="courses-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- 4. COURSE DETAILS & ASSIGNMENTS -->
+    <section id="course-details-section" class="hidden">
+      <button id="back-to-courses-btn" class="btn-secondary">← Back to Courses</button>
+
+      <div class="card">
+        <span id="detail-course-code" class="badge"></span>
+        <h2 id="detail-course-name" style="margin-top: 0.5rem;"></h2>
+        <p class="instructor-tag"><strong>Instructor:</strong> <span id="detail-instructor"></span></p>
+        <p id="detail-course-desc"></p>
+      </div>
+
+      <div class="section-header">
+        <h3>Course Assignments</h3>
+        <button id="toggle-add-assignment-btn" class="btn-primary">+ Create Assignment</button>
+      </div>
+
+      <div id="add-assignment-card" class="card hidden">
+        <h3>Create Assignment</h3>
+        <form id="add-assignment-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="assign-title">Assignment Title</label>
+              <input type="text" id="assign-title" placeholder="e.g., Lab 14: Web LMS" required />
+            </div>
+            <div class="form-group">
+              <label for="assign-deadline">Deadline</label>
+              <input type="date" id="assign-deadline" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="assign-desc">Assignment Description</label>
+            <textarea id="assign-desc" rows="2" placeholder="Enter assignment instructions..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Publish Assignment</button>
+        </form>
+      </div>
+
+      <div id="course-assignments-list" class="list-stack"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Student-Developed Academic Project for Information Technology University (ITU) — CS150 Lab 14. Not an official ITU system.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
